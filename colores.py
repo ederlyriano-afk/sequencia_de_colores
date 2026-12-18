@@ -81,10 +81,10 @@ def contar_aciertos(lista, secreto): # compara posición por possición
     return correctos
 
 # 4. Pedir intento
-def pedir_intento(intentos):
+def pedir_intento(intentos): # pide intentos para imprimir el intento en el que se encuentra el usuario
     while True:
         try:
-            intento = input(f"Intento {intentos}: ")
+            intento = input(f"Intento {intentos}: ") 
             intento = intento.upper()
 
             if intento == "SALIR":
@@ -119,15 +119,16 @@ def jugar():
     print(title_box)
 
     # Variables
-    global ronda # ronda aquí es global porque es modificada en la línea 215
+    global ronda # ronda aquí es global porque es modificada en la línea 215 y utilizada en la función tabla_puntos()
     secreto = ["A", "R", "M", "V"]
-    lista = [] # donde el intento del usuario se convierte en lista
     random.shuffle(secreto)
+    print(secreto)
+    lista = [] # donde el intento del usuario se convierte en lista 
     aciertos = 0
     puntos = None
     intentos = 1
 
-    # Selección de dificultad
+    # === Selección de dificultad ===
     # lo único que cambia es la línea de while, el bucle es lo mismo
     try:
         dificultad = input("\nEscribe el número del nivel de dificultad [ Normal(1) | Casual(2) | Retador(3) ]\n>> ")
@@ -138,6 +139,11 @@ def jugar():
                 intento = pedir_intento(intentos)
 
                 if intento == "SALIR":
+                    print("\n")
+                    return
+
+                if len(intento) != 4:
+                    print(f"\n{yellow}⦸ Te equivocaste e ingresaste más de 4 colores. Intenta de nuevo.{reset}\n")
                     return
 
                 if intentos == 1:
@@ -158,6 +164,11 @@ def jugar():
                 intento = pedir_intento(intentos)
 
                 if intento == "SALIR":
+                    print("\n")                    
+                    return
+
+                if len(intento) != 4:
+                    print(f"\n{yellow}⦸ Te equivocaste e ingresaste más de 4 colores. Intenta de nuevo.{reset}\n")
                     return
 
                 if intentos == 1:
@@ -178,6 +189,11 @@ def jugar():
                 intento = pedir_intento(intentos)
 
                 if intento == "SALIR":
+                    print("\n")                    
+                    return
+
+                if len(intento) != 4:
+                    print(f"\n{yellow}⦸ Te equivocaste e ingresaste más de 4 colores. Intenta de nuevo.{reset}\n")
                     return
 
                 if intentos == 1:
@@ -199,6 +215,7 @@ def jugar():
         print(f'\n{yellow}⦸ No escribiste una entrada válida. Debes ingresar "1", "2", o "3"{reset}\n')
         return
 
+# === Partida ganada: asignación de puntos y guardar en puntuaciones ===
     if aciertos == len(secreto): # verifica victoria con la cantidad de aciertos
         print(f"¡Ganaste en {intentos - 1} intentos!\n")
         
@@ -211,7 +228,7 @@ def jugar():
         elif dificultad == "2": # el usuario no gana ningún punto en el modo casual
             puntos = None
 
-        if puntos != None: # solo se guarda en la tabla de puntuaciones si hay puntos
+        if puntos != None: # solo se guarda en el diccionario de puntuaciones si hay puntos
             puntuaciones[f"Ronda {ronda}"] = puntos
             ronda += 1
     else:
